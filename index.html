@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Finder | Home</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="guest">
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Cravely" class="brand-logo" />
+          </a>      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- Guest only -->
+          <li class="guest-only"><a href="login.html">Login</a></li>
+          <li class="guest-only">
+            <a href="signup.html" class="btn btn-primary">Sign up</a>
+          </li>
+
+          <!-- User only -->
+          <li class="user-only"><a href="browse.html">Browse</a></li>
+          <li class="user-only"><a href="favorites.html">My Favorites</a></li>
+
+          <!-- Admin only -->
+          <li class="admin-only"><a href="admin.html">Dashboard</a></li>
+          <li class="admin-only"><a href="recipe-form.html">Add Recipe</a></li>
+
+          <!-- User + Admin -->
+          <li class="auth-only"><a href="index.html">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Find your next favorite recipe</h1>
+        <p>Search by name, ingredient, or course. Save the ones you love.</p>
+
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn btn-primary">Get started</a>
+        </div>
+      </section>
+
+      <!-- Search bar -->
+      <section class="search-strip">
+        <div class="container">
+          <form class="search-bar" action="browse.html">
+            <input
+              type="text"
+              name="q"
+              placeholder="Search by recipe name or ingredient..."
+              aria-label="Recipe name or ingredient"
+            />
+            <select name="course" aria-label="Course">
+              <option value="">All courses</option>
+              <option>Appetizer</option>
+              <option>Main Course</option>
+              <option>Dessert</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Courses -->
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Categories</p>
+          <h2 class="section-title">Browse by course</h2>
+
+          <div class="grid">
+            <a href="browse.html" class="course-card">
+              <div class="course-img">
+                <img src="images/appetizer.jpg" alt="Appetizer dishes" />
+              </div>
+              <div class="course-body">
+                <h3>Appetizer</h3>
+                <p>Light starters to open the meal.</p>
+                <span class="course-link">Explore →</span>
+              </div>
+            </a>
+
+            <a href="browse.html" class="course-card">
+              <div class="course-img">
+                <img src="images/main-course.jpg" alt="Main course dishes" />
+              </div>
+              <div class="course-body">
+                <h3>Main Course</h3>
+                <p>Hearty dishes for lunch or dinner.</p>
+                <span class="course-link">Explore →</span>
+              </div>
+            </a>
+
+            <a href="browse.html" class="course-card">
+              <div class="course-img">
+                <img src="images/dessert.jpg" alt="Dessert dishes" />
+              </div>
+              <div class="course-body">
+                <h3>Dessert</h3>
+                <p>Sweet endings.</p>
+                <span class="course-link">Explore →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section section-alt">
+        <div class="container">
+          <p class="eyebrow">Simple process</p>
+          <h2 class="section-title">How it works</h2>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-number">01</span>
+              <h3>Create an account</h3>
+              <p>Sign up for free to get started.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-number">02</span>
+              <h3>Search and open a recipe</h3>
+              <p>Filter by name, ingredient, or course.</p>
+            </div>
+            <div class="step-item">
+              <span class="step-number">03</span>
+              <h3>Save your favorites</h3>
+              <p>Keep the recipes you love in one place.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© Cravely</footer>
+  </body>
+</html>
