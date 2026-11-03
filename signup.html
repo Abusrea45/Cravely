@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Recipe Finder</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="home.html">Recipe Finder</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="home.html">Home</a>
+            <a href="login.html">Login</a>
+            <a class="active" href="signup.html">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="auth-card" aria-labelledby="signup-heading">
+            <h1 id="signup-heading">Create Account</h1>
+            <p class="description">Enter your information to create a Recipe Finder account.</p>
+
+            <form action="#" method="get">
+                <div class="form-group">
+                    <label for="full-name">Full Name *</label>
+                    <input type="text" id="full-name" name="full_name"
+                           placeholder="Enter your full name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email address" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Enter a password" autocomplete="new-password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Account Role *</label>
+                    <select id="role" name="role" required>
+                        <option value="" selected disabled>Select a role</option>
+                        <option value="user">Regular User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <button type="submit">Create Account</button>
+                <p class="required-note">* Required fields</p>
+            </form>
+
+            <p class="switch-page">Already have an account? <a href="login.html">Login</a></p>
+        </section>
+    </main>
+</body>
+</html>
