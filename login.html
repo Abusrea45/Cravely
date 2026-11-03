@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Finder | Login</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="guest">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Cravely" class="brand-logo" />
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- Guest only -->
+          <li class="guest-only"><a href="login.html">Login</a></li>
+          <li class="guest-only">
+            <a href="signup.html" class="btn btn-primary">Sign up</a>
+          </li>
+
+          <!-- User only -->
+          <li class="user-only"><a href="browse.html">Browse</a></li>
+          <li class="user-only"><a href="favorites.html">My Favorites</a></li>
+
+          <!-- Admin only -->
+          <li class="admin-only"><a href="admin.html">Dashboard</a></li>
+          <li class="admin-only"><a href="recipe-form.html">Add Recipe</a></li>
+
+          <!-- User + Admin -->
+          <li class="auth-only greeting" id="greeting"></li>
+          <li class="auth-only"><a href="index.html" class="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="auth-page">
+      <section class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Log in to see your favorite recipes.</p>
+
+        <form id="login-form" novalidate>
+          <p id="login-alert" class="error-message form-alert" role="alert" hidden></p>
+
+          <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            <p class="error-message" id="email-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password" />
+            <p class="error-message" id="password-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="role">Log in as</label>
+            <select id="role" name="role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <p class="error-message" id="role-error" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+      </section>
+    </main>
+
+    <footer class="footer">© Cravely</footer>
+    <script src="js/auth.js" defer></script>
+  </body>
+</html>
