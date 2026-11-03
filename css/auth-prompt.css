@@ -1,0 +1,50 @@
+body.auth-prompt-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.auth-prompt {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff 0%, #fffaf5 100%);
+  color: var(--text);
+  box-shadow: 0 28px 80px rgba(41, 28, 17, 0.28);
+}
+
+.auth-prompt::backdrop {
+  background: rgba(31, 25, 20, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.auth-prompt h2 {
+  margin-bottom: 10px;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-prompt p {
+  margin-bottom: 26px;
+  color: var(--muted);
+}
+
+.auth-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.auth-prompt-actions .btn {
+  min-width: 120px;
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .auth-prompt {
+    padding: 28px 24px;
+  }
+}

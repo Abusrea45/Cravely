@@ -6,6 +6,7 @@
     <title>Recipe Finder | Home</title>
     <link rel="icon" type="image/png" href="images/icon.jpg" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth-prompt.css" />
   </head>
   <body class="guest">
     <header class="navbar">
@@ -26,7 +27,7 @@
           <li class="user-only"><a href="favorites.html">My Favorites</a></li>
 
           <!-- Admin only -->
-          <li class="admin-only"><a href="admin.html">Dashboard</a></li>
+          <li class="admin-only"><a href="dashboard.html">Dashboard</a></li>
           <li class="admin-only"><a href="recipe-form.html">Add Recipe</a></li>
 
           <!-- User + Admin -->
@@ -42,7 +43,7 @@
         <p>Search by name, ingredient, or course. Save the ones you love.</p>
 
         <div class="hero-buttons">
-          <a href="signup.html" class="btn btn-primary">Get started</a>
+          <a href="signup.html" class="btn btn-primary" id="get-started-link">Get started</a>
         </div>
       </section>
 

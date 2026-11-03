@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | Browse Recipes</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/browse.css" />
+    <link rel="stylesheet" href="css/auth-prompt.css" />
+  </head>
+  <body class="guest browse-page">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Cravely" class="brand-logo" />
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li class="guest-only"><a href="browse.html" aria-current="page">Browse Recipes</a></li>
+          <li class="user-only"><a href="browse.html" aria-current="page">Browse</a></li>
+          <li class="admin-only"><a href="dashboard.html">Dashboard</a></li>
+          <li class="admin-only"><a href="recipe-form.html">Add Recipe</a></li>
+          <li class="guest-only"><a href="login.html">Login</a></li>
+          <li class="guest-only"><a href="signup.html" class="btn btn-primary">Sign Up</a></li>
+          <li class="auth-only greeting" id="greeting"></li>
+          <li class="auth-only"><a href="index.html" class="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="browse-hero" aria-labelledby="browse-title">
+        <div class="browse-hero-content">
+          <p class="eyebrow">Good food starts here</p>
+          <h1 id="browse-title">Find a recipe to fall for</h1>
+          <p>Search ingredients, discover something new, and make today delicious.</p>
+          <form class="recipe-search" id="recipe-search" role="search">
+            <label class="visually-hidden" for="recipe-query">Search recipes or ingredients</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="recipe-query"
+              name="q"
+              type="search"
+              placeholder="Try “chicken”, “tomato”, or “pasta”…"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="browse-content" aria-labelledby="recipes-heading">
+        <div class="browse-heading">
+          <div>
+            <p class="eyebrow">A little inspiration</p>
+            <h2 id="recipes-heading">Explore recipes</h2>
+          </div>
+          <label class="sort-control" for="recipe-sort">
+            <span>Sort by</span>
+            <select id="recipe-sort">
+              <option value="featured">Featured</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="time-asc">Cooking time: shortest</option>
+              <option value="time-desc">Cooking time: longest</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="category-list" role="group" aria-label="Filter recipes by category">
+          <button class="category-chip is-selected" type="button" data-category="all" aria-pressed="true">All recipes</button>
+          <button class="category-chip" type="button" data-category="Breakfast" aria-pressed="false">Breakfast</button>
+          <button class="category-chip" type="button" data-category="Lunch" aria-pressed="false">Lunch</button>
+          <button class="category-chip" type="button" data-category="Dinner" aria-pressed="false">Dinner</button>
+          <button class="category-chip" type="button" data-category="Desserts" aria-pressed="false">Desserts</button>
+          <button class="category-chip" type="button" data-category="Vegetarian" aria-pressed="false">Vegetarian</button>
+          <button class="category-chip" type="button" data-category="Quick Meals" aria-pressed="false">Quick meals</button>
+          <button class="category-chip" type="button" data-category="Appetizers" aria-pressed="false">Appetizers</button>
+        </div>
+
+        <p class="browse-warning" id="browse-warning" role="status" hidden></p>
+        <div class="results-summary" aria-live="polite">
+          <p id="results-count"></p>
+          <button class="clear-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+
+        <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state-icon" aria-hidden="true">⌕</span>
+          <h3>No recipes found</h3>
+          <p>Try another ingredient or clear your filters to see all recipes.</p>
+          <button class="btn btn-primary" id="empty-clear-filters" type="button">Show all recipes</button>
+        </div>
+        <nav class="recipe-pagination" id="recipe-pagination" aria-label="Recipe pages" hidden>
+          <button class="pagination-button" id="previous-page" type="button">← Previous</button>
+          <span id="page-status" aria-live="polite"></span>
+          <button class="pagination-button" id="next-page" type="button">Next →</button>
+        </nav>
+      </section>
+    </main>
+
+    <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="recipe-dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close recipe details">×</button>
+      <div class="recipe-dialog-content" id="recipe-dialog-content"></div>
+    </dialog>
+
+    <footer class="footer">© Cravely</footer>
+    <script src="js/auth.js" defer></script>
+    <script src="js/browse.js" defer></script>
+  </body>
+</html>

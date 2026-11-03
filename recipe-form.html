@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | Add Recipe</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body class="admin">
+    <header class="navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Cravely" class="brand-logo" />
+      </a>
+      <nav aria-label="Admin navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li class="admin-only"><a href="dashboard.html">Dashboard</a></li>
+          <li class="admin-only"><a href="recipe-form.html" aria-current="page">Add Recipe</a></li>
+          <li class="auth-only greeting" id="greeting"></li>
+          <li class="auth-only"><a href="index.html" class="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="auth-section" aria-labelledby="recipe-form-title">
+        <div class="auth-card">
+          <p class="eyebrow">Admin tools</p>
+          <h1 id="recipe-form-title">Add a recipe</h1>
+          <p class="auth-intro">Share a new recipe with the Cravely community.</p>
+
+          <form id="recipe-form">
+            <p class="form-status error-message form-alert" role="alert" hidden></p>
+            <div class="form-group">
+              <label for="recipe-name">Recipe name <span class="required">*</span></label>
+              <input id="recipe-name" name="name" autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="recipe-category">Category <span class="required">*</span></label>
+              <select id="recipe-category" name="category" required>
+                <option value="" disabled selected>Select a category</option>
+                <option>Appetizer</option>
+                <option>Main Course</option>
+                <option>Dessert</option>
+                <option>Salad</option>
+                <option>Soup</option>
+                <option>Beverage</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="recipe-prep-time">Prep time (minutes) <span class="required">*</span></label>
+              <input id="recipe-prep-time" name="prepTime" type="number" min="1" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="recipe-description">Description <span class="required">*</span></label>
+              <textarea id="recipe-description" name="description" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">Add Recipe</button>
+          </form>
+
+          <p class="auth-switch"><a href="dashboard.html">Back to dashboard</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© Cravely</footer>
+    <script src="js/auth.js" defer></script>
+    <script src="js/recipes.js" defer></script>
+  </body>
+</html>

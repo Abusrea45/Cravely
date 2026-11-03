@@ -18,9 +18,9 @@
     <nav>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li class="admin-only"><a href="admin.html">Dashboard</a></li>
+        <li class="admin-only"><a href="dashboard.html" aria-current="page">Dashboard</a></li>
         <li class="admin-only"><a href="recipe-form.html">Add Recipe</a></li>
-        <li class="auth-only greeting">Hello, Admin</li>
+        <li class="auth-only greeting" id="greeting"></li>
         <li class="auth-only"><a href="index.html" class="logout-link">Logout</a></li>
       </ul>
     </nav>
@@ -32,7 +32,7 @@
     <aside class="sidebar">
       <h2>Admin Panel</h2>
       <nav aria-label="Admin navigation">
-        <a href="admin.html" class="active">Manage Recipes</a>
+        <a href="dashboard.html" class="active" aria-current="page">Manage Recipes</a>
         <a href="#">Users</a>
         <a href="#">Analytics</a>
       </nav>
@@ -62,7 +62,7 @@
 
       <!-- Recipes -->
       <section class="recipes-section">
-        <form class="section-tools" action="admin.html" method="get">
+        <form class="section-tools" action="dashboard.html" method="get">
           <input type="text" name="q" class="search-input"
                  placeholder="Search by recipe name or category..."
                  aria-label="Search recipes">
@@ -210,12 +210,14 @@
       <h3>Confirm Deletion</h3>
       <p class="modal-text">Are you sure you want to delete this recipe? This action cannot be undone.</p>
       <div class="modal-actions">
-        <a href="admin.html" class="action-btn btn-delete">Delete</a>
+        <a href="dashboard.html" class="action-btn btn-delete">Delete</a>
         <a href="#" class="action-btn btn-cancel">Cancel</a>
       </div>
     </div>
   </div>
 
   <footer class="footer">© Cravely</footer>
+  <script src="js/auth.js" defer></script>
+  <script src="js/recipes.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
     localStorage.setItem(key, JSON.stringify(value));
   }
 
-  function showAuthPrompt() {
+  function showAuthPrompt(messageText, requireAuthentication) {
     var dialog = document.createElement("dialog");
     dialog.className = "auth-prompt";
     dialog.setAttribute("aria-labelledby", "auth-prompt-title");
@@ -21,7 +21,7 @@
     heading.textContent = "Welcome to Cravely";
 
     var message = document.createElement("p");
-    message.textContent = "Log in or create an account to explore delicious recipes.";
+    message.textContent = messageText || "Log in or create an account to explore delicious recipes.";
 
     var actions = document.createElement("div");
     actions.className = "auth-prompt-actions";
@@ -43,6 +43,11 @@
     dialog.appendChild(actions);
     document.body.appendChild(dialog);
     document.body.classList.add("auth-prompt-open");
+    if (requireAuthentication) {
+      dialog.addEventListener("cancel", function (event) {
+        event.preventDefault();
+      });
+    }
     dialog.addEventListener("close", function () {
       document.body.classList.remove("auth-prompt-open");
     });
@@ -51,11 +56,27 @@
 
   function applyState() {
     var session = read(SESSION_KEY, null);
-    document.body.classList.remove("guest", "user", "admin");
-    document.body.classList.add(session ? session.role : "guest");
-
     var currentPage = window.location.pathname.split("/").pop();
-    if (!session && (currentPage === "" || currentPage === "index.html")) {
+    var adminPages = ["dashboard.html", "recipe-form.html"];
+    if (adminPages.indexOf(currentPage) !== -1 && (!session || session.role !== "admin")) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    var isAuthenticated = !!session && (session.role === "user" || session.role === "admin");
+    document.body.classList.remove("guest", "user", "admin");
+    document.body.classList.add(isAuthenticated ? session.role : "guest");
+
+    var getStartedLink = document.getElementById("get-started-link");
+    if (getStartedLink && isAuthenticated) {
+      getStartedLink.href = "browse.html";
+      getStartedLink.textContent = "Browse recipes";
+    }
+
+    if (!isAuthenticated && currentPage === "browse.html") {
+      document.body.classList.add("auth-required");
+      showAuthPrompt("Please log in or sign up to browse recipes.", true);
+    } else if (!isAuthenticated && (currentPage === "" || currentPage === "index.html")) {
       showAuthPrompt();
     }
 
@@ -74,7 +95,7 @@
   }
 
   function showFormError(form, message) {
-    var alert = form.querySelector(".form-alert");
+    var alert = form.querySelector(".form-status.error-message");
     if (alert) {
       alert.textContent = message;
       alert.hidden = false;
@@ -101,30 +122,41 @@
     });
   }
 
-  var signupForm = document.getElementById("signup-form");
+  var signupForm = document.querySelector('[data-auth-form="signup"]');
   if (signupForm) {
+    var signupRole = signupForm.elements.namedItem("role");
+    var adminInviteGroup = document.getElementById("admin-invite-group");
+    var adminInviteCode = signupForm.elements.namedItem("admin-invite-code");
+    function updateAdminInvite() {
+      var isAdmin = signupRole.value === "admin";
+      adminInviteGroup.hidden = !isAdmin;
+      adminInviteCode.required = isAdmin;
+    }
+
+    signupRole.addEventListener("change", updateAdminInvite);
+    updateAdminInvite();
+
     signupForm.addEventListener("submit", function (e) {
       e.preventDefault();
       clearErrors(signupForm);
 
-      var nameInput = document.getElementById("name");
-      var emailInput = document.getElementById("email");
+      var nameInput = signupForm.elements.namedItem("full-name");
+      var emailInput = signupForm.elements.namedItem("email");
       var name = nameInput.value.trim();
       var usernameKey = name.replace(/\s+/g, " ").toLowerCase();
       var email = emailInput.value.trim().toLowerCase();
-      var password = document.getElementById("password").value;
-      var confirm = document.getElementById("confirm").value;
-      var role = document.getElementById("role").value;
-      var course = document.getElementById("course").value;
-      var terms = document.getElementById("terms").checked;
+      var password = signupForm.elements.namedItem("password").value;
+      var confirm = signupForm.elements.namedItem("confirm-password").value;
+      var role = signupRole.value;
+      var terms = signupForm.elements.namedItem("terms").checked;
       var valid = true;
 
       if (name === "") {
-        showError("name-error", "Please enter your full name.");
+        showFormError(signupForm, "Please enter your full name.");
         valid = false;
       }
       if (email === "" || !emailInput.validity.valid) {
-        showError("email-error", "Please enter a valid email address.");
+        showFormError(signupForm, "Please enter a valid email address.");
         valid = false;
       }
       if (password.length < 6) {
@@ -132,18 +164,22 @@
         valid = false;
       }
       if (confirm === "") {
-        showError("confirm-error", "Please confirm your password.");
+        showError("password-error", "Please confirm your password.");
         valid = false;
       } else if (confirm !== password) {
-        showError("confirm-error", "Passwords do not match.");
+        showError("password-error", "Passwords do not match.");
         valid = false;
       }
       if (role !== "user" && role !== "admin") {
-        showError("role-error", "Please choose a valid account type.");
+        showFormError(signupForm, "Please choose a valid account type.");
+        valid = false;
+      }
+      if (role === "admin" && adminInviteCode.value.trim() === "") {
+        showFormError(signupForm, "Please enter your admin invitation code.");
         valid = false;
       }
       if (!terms) {
-        showError("terms-error", "You must agree to the terms and conditions.");
+        showFormError(signupForm, "You must agree to the terms and conditions.");
         valid = false;
       }
 
@@ -167,10 +203,10 @@
           }
         }
         if (duplicateEmail) {
-          showError("email-error", "This email is already registered.");
+          showFormError(signupForm, "This email is already registered.");
         }
         if (duplicateUsername) {
-          showError("name-error", "This username is already in use. Please choose another full name.");
+          showFormError(signupForm, "This username is already in use. Please choose another full name.");
         }
         if (duplicateEmail || duplicateUsername) return;
 
@@ -179,7 +215,6 @@
           email: email,
           password: password,
           role: role,
-          course: course,
           terms: terms
         });
         write(USERS_KEY, users);
@@ -192,28 +227,28 @@
     });
   }
 
-  var loginForm = document.getElementById("login-form");
+  var loginForm = document.querySelector('[data-auth-form="login"]');
   if (loginForm) {
     loginForm.addEventListener("submit", function (e) {
       e.preventDefault();
       clearErrors(loginForm);
 
-      var emailInput = document.getElementById("email");
+      var emailInput = loginForm.elements.namedItem("email");
       var email = emailInput.value.trim().toLowerCase();
-      var password = document.getElementById("password").value;
-      var role = document.getElementById("role").value;
+      var password = loginForm.elements.namedItem("password").value;
+      var role = loginForm.elements.namedItem("role").value;
       var valid = true;
 
       if (email === "" || !emailInput.validity.valid) {
-        showError("email-error", "Please enter a valid email address.");
+        showFormError(loginForm, "Please enter a valid email address.");
         valid = false;
       }
       if (password === "") {
-        showError("password-error", "Please enter your password.");
+        showFormError(loginForm, "Please enter your password.");
         valid = false;
       }
       if (role !== "user" && role !== "admin") {
-        showError("role-error", "Please choose a valid account type.");
+        showFormError(loginForm, "Please choose a valid account type.");
         valid = false;
       }
       if (!valid) return;
