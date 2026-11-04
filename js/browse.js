@@ -202,6 +202,7 @@
     var badge = createElement("span", "browse-recipe-category", recipe.category);
     imageWrap.appendChild(image);
     imageWrap.appendChild(badge);
+    if (window.CravelyFavorites) imageWrap.appendChild(window.CravelyFavorites.createButton(recipe, false));
 
     var body = createElement("div", "browse-recipe-body");
     var meta = createElement("div", "browse-recipe-meta");
@@ -293,6 +294,7 @@
     stats.appendChild(createElement("span", "", "⏱ " + recipe.minutes + " minutes"));
     stats.appendChild(createElement("span", "", "🍽 " + recipe.servings + " servings"));
     body.appendChild(stats);
+    if (window.CravelyFavorites) body.appendChild(window.CravelyFavorites.createButton(recipe, true));
     body.appendChild(createElement("p", "recipe-detail-description", recipe.description));
 
     var sections = createElement("div", "recipe-detail-sections");
