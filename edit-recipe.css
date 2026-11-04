@@ -1,0 +1,94 @@
+
+.edit-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.edit-container h1 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.edit-container p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.edit-container label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.edit-container input,
+.edit-container select,
+.edit-container textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.edit-container textarea {
+    resize: vertical;
+}
+
+.edit-container h3 {
+    margin-top: 25px;
+    color: var(--text);
+}
+
+.ingredient {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.buttons a,
+.buttons button {
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.buttons a {
+    color: var(--text);
+    border: 1px solid #ddd;
+}
+
+.buttons button {
+    color: white;
+    background: var(--primary);
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .edit-container {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .ingredient {
+        flex-direction: column;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+}
