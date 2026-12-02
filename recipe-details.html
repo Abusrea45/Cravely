@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cravely | Classic Bechamel Pasta</title>
+    <title>Cravely | Recipe details</title>
     <link rel="icon" type="image/png" href="images/icon.jpg" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/browse.css" />
@@ -18,33 +18,10 @@
         <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
       </ul></nav>
     </header>
-    <main class="recipe-detail-page">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="browse.html">Browse recipes</a><span aria-hidden="true"> / </span><span aria-current="page">Classic Bechamel Pasta</span></nav>
-      <article class="recipe-detail-card">
-        <img class="recipe-detail-image" src="images/Bechamel Pasta.jpg" alt="Baked pasta with a golden bechamel topping" />
-        <div class="recipe-detail-body">
-          <p class="recipe-detail-category">Main Course · Recipe #101</p>
-          <h1>Classic Bechamel Pasta</h1>
-          <p class="recipe-detail-description">Tender pasta baked in a creamy, golden bechamel sauce. A comforting main course to share.</p>
-          <div class="recipe-detail-stats"><span>⏱ 45 minutes</span><span>🍽 4 servings</span></div>
-          <div class="favorite-toggle favorite-toggle-detail"><input id="detail-favorite" type="checkbox" checked /><label for="detail-favorite"><span class="saved-label">♥ Saved to favorites</span><span class="unsaved-label">♡ Add to favorites</span></label></div>
-          <div class="recipe-detail-sections">
-            <section aria-labelledby="ingredients-title">
-              <h2 id="ingredients-title">Ingredients</h2>
-              <table class="ingredient-table"><thead><tr><th scope="col">Ingredient</th><th scope="col">Quantity</th></tr></thead><tbody>
-                <tr><td>Pasta</td><td>300 g</td></tr><tr><td>Butter</td><td>3 tbsp</td></tr><tr><td>All-purpose flour</td><td>3 tbsp</td></tr>
-                <tr><td>Milk</td><td>3 cups</td></tr><tr><td>Mozzarella cheese</td><td>1 cup</td></tr><tr><td>Nutmeg</td><td>¼ tsp</td></tr>
-              </tbody></table>
-            </section>
-            <section aria-labelledby="preparation-title">
-              <h2 id="preparation-title">Instructions</h2>
-              <ol><li>Cook the pasta in salted water until just tender, then drain.</li><li>Melt butter, whisk in flour, and gradually add milk to make a smooth sauce.</li><li>Season the sauce with nutmeg and a pinch of salt.</li><li>Layer pasta and sauce in a baking dish, top with mozzarella, and bake until golden.</li></ol>
-            </section>
-          </div>
-          <a class="btn btn-outline back-link" href="browse.html">Back to recipes</a>
-        </div>
-      </article>
-    </main>
+    <main class="recipe-detail-page" id="recipe-detail-root"></main>
     <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+    <script src="js/nav.js"></script>
+    <script src="js/favorites-store.js"></script>
+    <script src="js/recipe-details.js"></script>
   </body>
 </html>
