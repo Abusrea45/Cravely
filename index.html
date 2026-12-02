@@ -11,17 +11,7 @@
   <body>
     <header class="navbar">
       <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
-      <nav aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="browse.html">Browse recipes</a></li>
-          <li><a href="favorites.html">My favorites</a></li>
-          <li><a href="dashboard.html">Admin dashboard</a></li>
-          <li><a href="recipe-form.html">Add recipe</a></li>
-          <li><a href="login.html">Log in</a></li>
-          <li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
-        </ul>
-      </nav>
+      <nav id="navbar" aria-label="Main navigation"></nav>
     </header>
 
     <main>
@@ -29,13 +19,10 @@
         <p class="eyebrow">Good food, shared simply</p>
         <h1>Find your next favorite recipe</h1>
         <p>Explore home-cooked inspiration, browse by course, and keep your favorite dishes close.</p>
-        <div class="hero-buttons">
-          <a class="btn btn-primary" href="browse.html">Explore recipes</a>
-          <a class="btn btn-outline" href="signup.html">Create an account</a>
-        </div>
+        <div class="hero-buttons" id="hero-actions"></div>
       </section>
 
-      <section class="search-strip" aria-label="Recipe search">
+      <section class="search-strip" aria-label="Recipe search" data-role="user-only" hidden>
         <div class="container">
           <form class="search-bar" action="browse.html" method="get">
             <label class="visually-hidden" for="home-query">Search by recipe or ingredient</label>
@@ -52,20 +39,20 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" data-role="user-only" hidden>
         <div class="container">
           <p class="eyebrow">Explore the collection</p>
           <h2 class="section-title">Browse by course</h2>
           <div class="grid">
-            <a href="browse.html#appetizers" class="course-card">
+            <a href="browse.html?course=Appetizer" class="course-card">
               <div class="course-img"><img src="images/appetizer.jpg" alt="A table of appetizers" /></div>
               <div class="course-body"><h3>Appetizers</h3><p>Small bites to begin the meal.</p><span class="course-link">Explore recipes →</span></div>
             </a>
-            <a href="browse.html#main-courses" class="course-card">
+            <a href="browse.html?course=Main%20Course" class="course-card">
               <div class="course-img"><img src="images/main-course.jpg" alt="A freshly prepared main course" /></div>
               <div class="course-body"><h3>Main courses</h3><p>Comforting dishes for lunch or dinner.</p><span class="course-link">Explore recipes →</span></div>
             </a>
-            <a href="browse.html#desserts" class="course-card">
+            <a href="browse.html?course=Dessert" class="course-card">
               <div class="course-img"><img src="images/dessert.jpg" alt="A selection of desserts" /></div>
               <div class="course-body"><h3>Desserts</h3><p>Sweet endings for every occasion.</p><span class="course-link">Explore recipes →</span></div>
             </a>
@@ -80,11 +67,16 @@
           <div class="steps">
             <div class="step-item"><span class="step-number">01</span><h3>Find an idea</h3><p>Browse recipes by name, ingredient, or course.</p></div>
             <div class="step-item"><span class="step-number">02</span><h3>Follow the steps</h3><p>Open a recipe to read its ingredients and instructions.</p></div>
-            <div class="step-item"><span class="step-number">03</span><h3>Keep your favorites</h3><p>See how saved recipes appear in your collection.</p></div>
+            <div class="step-item"><span class="step-number">03</span><h3>Keep your favorites</h3><p>Save recipes and find them again in your collection.</p></div>
           </div>
         </div>
       </section>
     </main>
     <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/home.js"></script>
   </body>
 </html>
