@@ -9,15 +9,14 @@
     <link rel="stylesheet" href="css/browse.css" />
     <link rel="stylesheet" href="css/favorites.css" />
     <link rel="stylesheet" href="css/site.css" />
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
   </head>
-  <body class="browse-page favorites-page">
+  <body class="browse-page favorites-page" hidden>
+    <script>if (requireRole('user')) document.body.hidden = false;</script>
     <header class="navbar">
       <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
-      <nav aria-label="Main navigation"><ul class="nav-links">
-        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html" aria-current="page">My favorites</a></li>
-        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
-        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
-      </ul></nav>
+      <nav id="navbar" aria-label="Main navigation"></nav>
     </header>
     <main>
       <section class="browse-content" aria-labelledby="favorites-heading">
@@ -30,6 +29,7 @@
       </section>
     </main>
     <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+    <script src="js/recipe-data.js"></script>
     <script src="js/nav.js"></script>
     <script src="js/favorites-store.js"></script>
     <script src="js/favorites.js"></script>

@@ -49,6 +49,6 @@
   });
 
   document.querySelectorAll('[data-role="user-only"]').forEach(function (el) {
-    el.hidden = role === 'admin';
+    el.hidden = role !== 'user';
   });
 })();

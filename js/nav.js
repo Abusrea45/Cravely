@@ -2,22 +2,6 @@
   var nav = document.getElementById('navbar');
   if (!nav) return;
 
-  function readSession() {
-    if (typeof getSession !== 'function') {
-      console.warn('nav.js: getSession() not found. Is auth.js loaded before nav.js?');
-      return null;
-    }
-    try {
-      var session = getSession();
-      if (session && (session.role === 'user' || session.role === 'admin')) {
-        return session;
-      }
-      return null;
-    } catch (e) {
-      return null;
-    }
-  }
-
   function currentPage() {
     var name = window.location.pathname.split('/').pop();
     return name === '' ? 'index.html' : name;
@@ -65,7 +49,7 @@
   }
 
   function render() {
-    var session = readSession();
+    var session = getSession();
     var role = session ? session.role : null;
     var page = currentPage();
 

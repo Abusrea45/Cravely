@@ -4,150 +4,68 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign Up | Cravely</title>
+  <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/site.css" />
   <link rel="stylesheet" href="css/auth.css" />
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
 </head>
-<body>
+<body class="auth-page">
+  <script>if (getSession()) window.location.replace(getHomeForRole(getSession().role));</script>
+  <header class="navbar">
+    <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
+    <nav id="navbar" aria-label="Main navigation"></nav>
+  </header>
   <div class="auth-wrapper">
     <div class="auth-card">
-      <a href="index.html" class="auth-logo">
-        <img src="images/logo.png" alt="Cravely Logo" onerror="this.style.display='none'" />
-        <span>Cravely</span>
-      </a>
-
       <h2>Create an Account</h2>
       <p class="auth-subtitle">Join Cravely to share, save, and explore delicious recipes.</p>
-
       <div id="auth-message" class="auth-message" aria-live="polite"></div>
-
-      <form id="signup-form" novalidate>
+      <form id="signup-form">
         <div class="form-group">
-          <label for="signup-name">Full Name</label>
-          <input
-            type="text"
-            id="signup-name"
-            name="name"
-            placeholder="Ahmed Mohamed"
-            required
-          />
+          <label for="signup-username">Username <span class="required" aria-label="required">*</span></label>
+          <input type="text" id="signup-username" name="username" autocomplete="username"
+            minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+            title="Use letters, digits and underscores only."
+            placeholder="chef_ahmed" required />
         </div>
-
         <div class="form-group">
-          <label for="signup-email">Email Address</label>
-          <input
-            type="email"
-            id="signup-email"
-            name="email"
-            placeholder="chef@cravely.com"
-            required
-          />
+          <label for="signup-email">Email Address <span class="required" aria-label="required">*</span></label>
+          <input type="email" id="signup-email" name="email" autocomplete="email"
+            placeholder="chef@cravely.com" required />
         </div>
-
         <div class="form-group">
-          <label for="signup-password">Password</label>
+          <label for="signup-password">Password <span class="required" aria-label="required">*</span></label>
           <div class="password-field">
-            <input
-              type="password"
-              id="signup-password"
-              name="password"
-              placeholder="At least 8 characters"
-              required
-            />
+            <input type="password" id="signup-password" name="password" autocomplete="new-password"
+              minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+              title="Use at least 8 characters, including an uppercase letter, a lowercase letter and a digit."
+              placeholder="At least 8 characters" required />
             <button type="button" class="toggle-password" data-target="signup-password">Show</button>
           </div>
         </div>
-
         <div class="form-group">
-          <label for="signup-confirm">Confirm Password</label>
+          <label for="signup-confirm">Confirm Password <span class="required" aria-label="required">*</span></label>
           <div class="password-field">
-            <input
-              type="password"
-              id="signup-confirm"
-              name="confirmPassword"
-              placeholder="Re-enter your password"
-              required
-            />
+            <input type="password" id="signup-confirm" name="confirmPassword"
+              autocomplete="new-password" placeholder="Re-enter your password" required />
             <button type="button" class="toggle-password" data-target="signup-confirm">Show</button>
           </div>
         </div>
-
+        <div class="form-group">
+          <label for="signup-role">Role <span class="required" aria-label="required">*</span></label>
+          <select id="signup-role" name="role" required>
+            <option value="" selected disabled>Choose a role</option>
+            <option value="user">User</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
         <button type="submit" class="btn-auth">Create Account</button>
       </form>
-
-      <p class="auth-footer">
-        Already have an account? <a href="login.html">Log in</a>
-      </p>
+      <p class="auth-footer">Already have an account? <a href="login.html">Log in</a></p>
     </div>
   </div>
-
-  <script>
-    // إظهار وإخفاء كلمة المرور
-    document.querySelectorAll(".toggle-password").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        const isPassword = input.type === "password";
-        input.type = isPassword ? "text" : "password";
-        btn.textContent = isPassword ? "Hide" : "Show";
-      });
-    });
-
-    function showMessage(text, type) {
-      const msgBox = document.getElementById("auth-message");
-      msgBox.textContent = text;
-      msgBox.className = `auth-message ${type}`;
-      msgBox.style.display = "block";
-    }
-
-    // التحقق من إنشاء الحساب وحفظه
-    document.getElementById("signup-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById("signup-name").value.trim();
-      const email = document.getElementById("signup-email").value.trim().toLowerCase();
-      const password = document.getElementById("signup-password").value;
-      const confirmPassword = document.getElementById("signup-confirm").value;
-
-      if (!name || !email || !password || !confirmPassword) {
-        showMessage("Please fill in all required fields.", "error");
-        return;
-      }
-
-      if (name.length < 3) {
-        showMessage("Full name must be at least 3 characters long.", "error");
-        return;
-      }
-
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        showMessage("Please enter a valid email address.", "error");
-        return;
-      }
-
-      if (password.length < 8) {
-        showMessage("Password must be at least 8 characters long.", "error");
-        return;
-      }
-
-      if (password !== confirmPassword) {
-        showMessage("Passwords do not match.", "error");
-        return;
-      }
-
-      const users = JSON.parse(localStorage.getItem("cravely_users") || "[]");
-      if (users.some((u) => u.email === email)) {
-        showMessage("An account with this email already exists. Please log in.", "error");
-        return;
-      }
-
-      // إضافة المستخدم الجديد
-      users.push({ name, email, password });
-      localStorage.setItem("cravely_users", JSON.stringify(users));
-
-      showMessage("Account created successfully! Redirecting to login...", "success");
-      setTimeout(() => {
-        window.location.href = "login.html";
-      }, 1200);
-    });
-  </script>
+  <script src="js/nav.js"></script>
+  <script src="js/signup.js"></script>
 </body>
 </html>

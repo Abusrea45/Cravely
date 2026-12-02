@@ -39,31 +39,31 @@
       return wrap;
     }
 
-    var input = document.createElement("input");
-    input.id = "detail-favorite";
-    input.type = "checkbox";
-    input.checked = store.isFavorite(recipe.id);
-
-    var label = document.createElement("label");
-    label.htmlFor = "detail-favorite";
-    label.appendChild(el("span", "saved-label", "♥ Saved to favorites"));
-    label.appendChild(el("span", "unsaved-label", "♡ Add to favorites"));
-
+    var button = el("button", "favorite-action", "");
+    button.type = "button";
     var status = el("p", "visually-hidden");
     status.setAttribute("aria-live", "polite");
 
-    input.addEventListener("change", function () {
-      var ok = input.checked ? store.addFavorite(recipe.id) : store.removeFavorite(recipe.id);
+    function renderButton() {
+      button.textContent = store.isFavorite(recipe.id)
+        ? "♥ Remove from favorites"
+        : "♡ Add to favorites";
+      button.setAttribute("aria-pressed", String(store.isFavorite(recipe.id)));
+    }
+
+    button.addEventListener("click", function () {
+      var isFavorite = store.isFavorite(recipe.id);
+      var ok = isFavorite ? store.removeFavorite(recipe.id) : store.addFavorite(recipe.id);
       if (!ok) {
-        input.checked = !input.checked;
         status.textContent = "Could not update favorites. Please try again.";
         return;
       }
-      status.textContent = input.checked ? "Added to favorites." : "Removed from favorites.";
+      status.textContent = isFavorite ? "Removed from favorites." : "Added to favorites.";
+      renderButton();
     });
 
-    wrap.appendChild(input);
-    wrap.appendChild(label);
+    renderButton();
+    wrap.appendChild(button);
     wrap.appendChild(status);
     return wrap;
   }
@@ -140,22 +140,14 @@
     page.appendChild(crumbs);
 
     var article = el("article", "recipe-detail-card");
-    if (recipe.image) {
-      var img = el("img", "recipe-detail-image");
-      img.src = recipe.image;
-      img.alt = recipe.name;
-      article.appendChild(img);
-    }
+    var img = el("img", "recipe-detail-image");
+    img.src = recipeImageFor(recipe);
+    img.alt = recipe.name;
+    article.appendChild(img);
 
     var body = el("div", "recipe-detail-body");
     body.appendChild(el("p", "recipe-detail-category", recipe.course + " · Recipe #" + recipe.id));
     body.appendChild(el("h1", "", recipe.name));
-    body.appendChild(el("p", "recipe-detail-description", recipe.description || ""));
-
-    var stats = el("div", "recipe-detail-stats");
-    if (recipe.time) stats.appendChild(el("span", "", "⏱ " + recipe.time + " minutes"));
-    if (recipe.servings) stats.appendChild(el("span", "", "🍽 " + recipe.servings + " servings"));
-    body.appendChild(stats);
 
     body.appendChild(buildFavoriteControl(recipe));
 

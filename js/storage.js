@@ -1,4 +1,4 @@
-var STORAGE_PREFIX = 'recipeFinder_';
+var STORAGE_PREFIX = 'cravely_v2_';
 
 function tableKey(table) {
   return STORAGE_PREFIX + table;
@@ -22,6 +22,14 @@ function getAll(table) {
   }
 }
 
+function hasTable(table) {
+  try {
+    return localStorage.getItem(tableKey(table)) !== null;
+  } catch (e) {
+    return false;
+  }
+}
+
 function saveAll(table, records) {
   try {
     localStorage.setItem(tableKey(table), JSON.stringify(records));
@@ -31,14 +39,22 @@ function saveAll(table, records) {
   }
 }
 
+function replaceAll(table, records) {
+  return saveAll(table, records);
+}
+
 function nextId(table) {
-  var counter = parseInt(localStorage.getItem(counterKey(table)), 10);
-  var maxId = getAll(table).reduce(function (max, r) {
-    return Math.max(max, Number(r.id) || 0);
-  }, 0);
-  var id = Math.max(isNaN(counter) ? 1 : counter, maxId + 1);
-  localStorage.setItem(counterKey(table), String(id + 1));
-  return id;
+  try {
+    var counter = parseInt(localStorage.getItem(counterKey(table)), 10);
+    var maxId = getAll(table).reduce(function (max, r) {
+      return Math.max(max, Number(r.id) || 0);
+    }, 0);
+    var id = Math.max(isNaN(counter) ? 1 : counter, maxId + 1);
+    localStorage.setItem(counterKey(table), String(id + 1));
+    return id;
+  } catch (e) {
+    return null;
+  }
 }
 
 function getById(table, id) {
@@ -52,7 +68,9 @@ function getById(table, id) {
 
 function insert(table, record) {
   var all = getAll(table);
-  var newRecord = Object.assign({}, record, { id: nextId(table) });
+  var id = nextId(table);
+  if (id === null) return null;
+  var newRecord = Object.assign({}, record, { id: id });
   all.push(newRecord);
   return saveAll(table, all) ? newRecord : null;
 }
@@ -62,7 +80,11 @@ function update(table, id, changes) {
   var all = getAll(table);
   for (var i = 0; i < all.length; i++) {
     if (Number(all[i].id) === wanted) {
-      all[i] = Object.assign({}, all[i], changes, { id: all[i].id });
+      var original = all[i];
+      all[i] = Object.assign({}, original, changes, { id: original.id });
+      if (table === 'recipes') {
+        all[i].createdBy = original.createdBy;
+      }
       return saveAll(table, all) ? all[i] : null;
     }
   }

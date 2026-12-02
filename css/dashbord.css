@@ -282,3 +282,93 @@
     .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
     .main-content { padding: 20px 16px; }
 }
+
+.admin-page {
+    min-height: 100vh;
+    background: #faf8f3;
+}
+
+.admin-page > .navbar {
+    width: 100%;
+}
+
+.admin-page .main-content {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding: 42px 28px 64px;
+}
+
+.admin-page .header {
+    margin-bottom: 30px;
+}
+
+.admin-page .header h1 {
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    letter-spacing: -0.04em;
+}
+
+.admin-page .eyebrow {
+    margin-bottom: 4px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-page .stat-card,
+.admin-page .recipes-section {
+    border-color: #eae5da;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(57, 48, 34, 0.06);
+}
+
+.admin-page .stat-card .number {
+    overflow: hidden;
+    font-size: 1.2rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-page .section-tools h2 {
+    margin: 0;
+}
+
+.admin-page .recipe-img-container {
+    height: 190px;
+}
+
+.admin-page .recipe-card {
+    border-color: #eae5da;
+    border-radius: 18px;
+}
+
+.admin-page .recipe-footer {
+    background: #fcfbf8;
+}
+
+.admin-page dialog {
+    border: 1px solid #eae5da;
+}
+
+.admin-page .footer {
+    padding: 20px;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .admin-page .main-content {
+        padding: 28px 16px 48px;
+    }
+
+    .admin-page .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .admin-page .header > .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

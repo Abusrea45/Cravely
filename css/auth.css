@@ -6,7 +6,9 @@
 }
 
 body {
-  background: linear-gradient(135deg, #fff5f0 0%, #ffe8dc 100%);
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(223, 188, 148, 0.3), transparent 30rem),
+    linear-gradient(135deg, #f8f6f0 0%, #f2e9dd 100%);
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -22,9 +24,10 @@ body {
 
 .auth-card {
   background: #ffffff;
-  padding: 36px 32px;
-  border-radius: 16px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  padding: 38px 36px;
+  border: 1px solid rgba(232, 228, 218, 0.9);
+  border-radius: 22px;
+  box-shadow: 0 22px 60px rgba(57, 48, 34, 0.11);
 }
 
 .auth-logo {
@@ -45,7 +48,7 @@ body {
 .auth-logo span {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #e85d2a;
+  color: var(--primary);
 }
 
 .auth-card h2 {
@@ -110,10 +113,122 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.auth-page {
+  display: block;
+  padding: 0;
+}
+
+.auth-page .auth-wrapper {
+  max-width: 480px;
+  margin: 46px auto;
+}
+
+.app-page {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  background: #fffaf5;
+}
+
+.app-page .auth-section {
+  padding: 36px 16px 56px;
+}
+
+.recipe-form-card {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 42px);
+}
+
+.recipe-form-card .auth-subtitle {
+  margin-bottom: 30px;
+}
+
+.recipe-form-card h1 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.recipe-form-card .ingredient-row {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #ece7de;
+  border-radius: 14px;
+  background: #fcfbf8;
+}
+
+.recipe-form-card .remove-ingredient {
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+.recipe-form-card .btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.recipe-form-card .form-group {
+  margin-bottom: 21px;
+}
+
+.recipe-form-card .ingredient-fields {
+  margin: 25px 0;
+  padding: 18px;
+  border: 1px solid #e9e4da;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.recipe-form-card .ingredient-fields legend {
+  padding: 0 9px;
+}
+
+.recipe-form-card #add-ingredient {
+  margin-top: 5px;
+}
+
+.recipe-form-card .form-actions {
+  margin-top: 30px;
+}
+
+.auth-page .navbar {
+  padding-right: max(20px, calc((100% - 1180px) / 2));
+  padding-left: max(20px, calc((100% - 1180px) / 2));
+}
+
+.auth-card input:valid,
+.auth-card select:valid,
+.auth-card textarea:valid {
+  border-color: #27864a;
+}
+
+.auth-card input:invalid:not(:placeholder-shown),
+.auth-card select:invalid:focus,
+.auth-card textarea:invalid {
+  border-color: #b42318;
+}
+
 .form-group input:focus {
   outline: none;
-  border-color: #e85d2a;
-  box-shadow: 0 0 0 3px rgba(232, 93, 42, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(198, 91, 50, 0.15);
 }
 
 .password-field {
@@ -131,7 +246,7 @@ body {
   right: 12px;
   background: none;
   border: none;
-  color: #e85d2a;
+  color: var(--primary);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -154,7 +269,7 @@ body {
 }
 
 .forgot-link {
-  color: #e85d2a;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 500;
 }
@@ -166,7 +281,7 @@ body {
 .btn-auth {
   width: 100%;
   padding: 12px;
-  background-color: #e85d2a;
+  background-color: var(--primary);
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -177,7 +292,7 @@ body {
 }
 
 .btn-auth:hover {
-  background-color: #cf4d1d;
+  background-color: var(--primary-dark);
 }
 
 .auth-footer {
@@ -188,7 +303,7 @@ body {
 }
 
 .auth-footer a {
-  color: #e85d2a;
+  color: var(--primary);
   font-weight: 600;
   text-decoration: none;
 }
@@ -200,5 +315,10 @@ body {
 @media (max-width: 480px) {
   .auth-card {
     padding: 26px 20px;
+  }
+
+  .recipe-form-card .ingredient-row {
+    grid-template-columns: 1fr;
+    padding: 13px;
   }
 }

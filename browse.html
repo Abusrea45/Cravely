@@ -9,30 +9,35 @@
     <link rel="stylesheet" href="css/browse.css" />
     <link rel="stylesheet" href="css/favorites.css" />
     <link rel="stylesheet" href="css/site.css" />
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
   </head>
-  <body class="browse-page">
+  <body class="browse-page" hidden>
+    <script>if (requireRole('user')) document.body.hidden = false;</script>
     <header class="navbar">
       <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
-      <nav aria-label="Main navigation"><ul class="nav-links">
-        <li><a href="index.html">Home</a></li><li><a href="browse.html" aria-current="page">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
-        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
-        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
-      </ul></nav>
+      <nav id="navbar" aria-label="Main navigation"></nav>
     </header>
     <main>
       <section class="browse-hero" aria-labelledby="browse-title">
         <div class="browse-hero-content">
           <p class="eyebrow">Good food starts here</p>
           <h1 id="browse-title">Find a recipe to fall for</h1>
-          <p>Search by recipe name, ingredient, or course.</p>
-          <form class="recipe-search" action="browse.html" method="get" role="search">
-            <label class="visually-hidden" for="recipe-query">Recipe name or ingredient</label>
-            <input id="recipe-query" name="q" type="search" placeholder="Try pasta, tomato, or lemon" />
+          <p>Filter by name, ingredient, and course to find your next favorite.</p>
+          <form class="recipe-search" id="recipe-search" role="search">
+            <label class="visually-hidden" for="recipe-name-filter">Recipe name</label>
+            <input id="recipe-name-filter" name="name" type="search" placeholder="Recipe name" />
+            <label class="visually-hidden" for="ingredient-filter">Ingredient</label>
+            <input id="ingredient-filter" name="ingredient" type="search" placeholder="Ingredient" />
             <label class="visually-hidden" for="recipe-course">Course</label>
             <select id="recipe-course" name="course">
-              <option value="">All courses</option><option>Appetizer</option><option>Main Course</option><option>Dessert</option>
+              <option value="">All courses</option>
+              <option value="Appetizer">Appetizer</option>
+              <option value="Main Course">Main Course</option>
+              <option value="Dessert">Dessert</option>
             </select>
             <button type="submit" class="btn btn-primary">Search</button>
+            <button type="reset" class="btn btn-outline" id="clear-search">Clear filters</button>
           </form>
         </div>
       </section>
@@ -41,65 +46,19 @@
           <div><p class="eyebrow">A little inspiration</p><h2 id="recipes-heading">Explore recipes</h2></div>
           <p class="browse-intro">Find something delicious to make today.</p>
         </div>
-        <nav class="category-list" aria-label="Recipe categories">
-          <a class="category-chip is-selected" href="#all-recipes">All recipes</a>
-          <a class="category-chip" href="#appetizers">Appetizers</a>
-          <a class="category-chip" href="#main-courses">Main courses</a>
-          <a class="category-chip" href="#desserts">Desserts</a>
-        </nav>
-        <div class="results-summary"><p>Showing 8 recipes</p><a class="clear-filters" href="browse.html">Clear search</a></div>
-        <div class="recipe-grid" id="all-recipes">
-          <article class="browse-recipe-card" id="main-courses">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Bechamel Pasta.jpg" alt="Classic Bechamel Pasta" /><span class="browse-recipe-category">Main Course</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>45 min</span><span>4 servings</span></div><h3 class="browse-recipe-title">Classic Bechamel Pasta</h3><p class="browse-recipe-description">Tender pasta baked in a creamy, golden bechamel sauce.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-pasta" type="checkbox" checked /><label for="favorite-pasta"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Caesar Salad.jpg" alt="Fresh Caesar Salad" /><span class="browse-recipe-category">Appetizer</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>15 min</span><span>2 servings</span></div><h3 class="browse-recipe-title">Fresh Caesar Salad</h3><p class="browse-recipe-description">Crisp romaine, crunchy croutons, and a bright, creamy dressing.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-salad" type="checkbox" /><label for="favorite-salad"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card" id="desserts">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Chocolate Cake.jpg" alt="Chocolate Cake" /><span class="browse-recipe-category">Dessert</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>50 min</span><span>8 servings</span></div><h3 class="browse-recipe-title">Chocolate Cake</h3><p class="browse-recipe-description">A soft, rich chocolate cake for a simple and satisfying treat.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-cake" type="checkbox" checked /><label for="favorite-cake"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Warm Vegetable Soup.jpg" alt="Warm Vegetable Soup" /><span class="browse-recipe-category">Main Course</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>30 min</span><span>4 servings</span></div><h3 class="browse-recipe-title">Warm Vegetable Soup</h3><p class="browse-recipe-description">Seasonal vegetables simmered in a savory broth.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-soup" type="checkbox" /><label for="favorite-soup"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Spicy Chicken Curry.jpg" alt="Spicy Chicken Curry" /><span class="browse-recipe-category">Main Course</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>40 min</span><span>4 servings</span></div><h3 class="browse-recipe-title">Spicy Chicken Curry</h3><p class="browse-recipe-description">Tender chicken simmered with warming spices.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-curry" type="checkbox" /><label for="favorite-curry"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card" id="appetizers">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Classic Margherita Pizza.jpg" alt="Classic Margherita Pizza" /><span class="browse-recipe-category">Appetizer</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>25 min</span><span>2 servings</span></div><h3 class="browse-recipe-title">Classic Margherita Pizza</h3><p class="browse-recipe-description">Tomato, mozzarella, and fresh basil on a crisp crust.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-pizza" type="checkbox" /><label for="favorite-pizza"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Refreshing Lemonade.jpg" alt="Refreshing Lemonade" /><span class="browse-recipe-category">Appetizer</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>10 min</span><span>4 servings</span></div><h3 class="browse-recipe-title">Refreshing Lemonade</h3><p class="browse-recipe-description">Freshly squeezed lemons make a bright drink in minutes.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-lemonade" type="checkbox" /><label for="favorite-lemonade"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-          <article class="browse-recipe-card">
-            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Tropical Fruit Salad.jpg" alt="Tropical Fruit Salad" /><span class="browse-recipe-category">Dessert</span></div>
-            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>15 min</span><span>4 servings</span></div><h3 class="browse-recipe-title">Tropical Fruit Salad</h3><p class="browse-recipe-description">Seasonal fruit tossed with citrus for a fresh snack.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
-              <div class="favorite-toggle"><input id="favorite-fruit-salad" type="checkbox" /><label for="favorite-fruit-salad"><span class="saved-label">♥ Saved</span><span class="unsaved-label">♡ Save to favorites</span></label></div>
-            </div>
-          </article>
-        </div>
+        <p class="results-summary" id="results-summary" aria-live="polite"></p>
+        <div class="recipe-grid" id="recipe-list"></div>
+        <section class="empty-state" id="recipes-empty" hidden aria-live="polite">
+          <span class="empty-state-icon" aria-hidden="true">⌕</span>
+          <h2>No matching recipes found</h2>
+          <p>Try another recipe name, ingredient, or course.</p>
+        </section>
       </section>
     </main>
     <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+    <script src="js/recipe-data.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/favorites-store.js"></script>
+    <script src="js/browse.js"></script>
   </body>
 </html>

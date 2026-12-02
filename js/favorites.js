@@ -26,22 +26,17 @@
     card.dataset.id = recipe.id;
 
     var wrap = el("div", "browse-recipe-image-wrap");
-    if (recipe.image) {
-      var img = el("img", "browse-recipe-image");
-      img.src = recipe.image;
-      img.alt = recipe.name;
-      wrap.appendChild(img);
-    }
+    var img = el("img", "browse-recipe-image");
+    img.src = recipeImageFor(recipe);
+    img.alt = recipe.name;
+    wrap.appendChild(img);
     wrap.appendChild(el("span", "browse-recipe-category", recipe.course || ""));
     card.appendChild(wrap);
 
     var body = el("div", "browse-recipe-body");
-    var meta = el("div", "browse-recipe-meta");
-    if (recipe.time) meta.appendChild(el("span", "", recipe.time + " min"));
-    if (recipe.servings) meta.appendChild(el("span", "", recipe.servings + " servings"));
-    body.appendChild(meta);
     body.appendChild(el("h2", "browse-recipe-title", recipe.name));
-    body.appendChild(el("p", "browse-recipe-description", recipe.description || ""));
+    body.appendChild(el("p", "browse-recipe-description",
+      String(recipe.description || "").split(/\r?\n/)[0]));
 
     var action = el("a", "browse-recipe-action");
     action.href = "recipe-details.html?id=" + encodeURIComponent(recipe.id);
@@ -51,19 +46,10 @@
     action.appendChild(arrow);
     body.appendChild(action);
 
-    var toggle = el("div", "favorite-toggle");
-    var input = document.createElement("input");
-    input.type = "checkbox";
-    input.id = "saved-" + recipe.id;
-    input.checked = true;
-    input.dataset.id = recipe.id;
-    var label = document.createElement("label");
-    label.htmlFor = input.id;
-    label.appendChild(el("span", "saved-label", "♥ Remove from favorites"));
-    label.appendChild(el("span", "unsaved-label", "♡ Add to favorites"));
-    toggle.appendChild(input);
-    toggle.appendChild(label);
-    body.appendChild(toggle);
+    var removeButton = el("button", "favorite-remove", "Remove from favorites");
+    removeButton.type = "button";
+    removeButton.dataset.id = recipe.id;
+    body.appendChild(removeButton);
 
     card.appendChild(body);
     return card;
@@ -87,15 +73,15 @@
     updateState();
   }
 
-  list.addEventListener("change", function (e) {
-    var input = e.target;
-    if (!input || input.type !== "checkbox" || input.checked) return;
-    if (store.removeFavorite(input.dataset.id)) {
-      var card = input.closest(".favorite-card");
+  list.addEventListener("click", function (event) {
+    var button = event.target.closest(".favorite-remove");
+    if (!button) return;
+    if (store.removeFavorite(button.dataset.id)) {
+      var card = button.closest(".favorite-card");
       if (card) card.remove();
       updateState();
     } else {
-      input.checked = true;
+      window.alert("Could not remove this favorite. Please try again.");
     }
   });
 
