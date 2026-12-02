@@ -1,52 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cravely | Log in</title>
-    <link rel="icon" type="image/png" href="images/icon.jpg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/auth.css" />
-    <link rel="stylesheet" href="css/site.css" />
-  </head>
-  <body class="guest">
-    <header class="navbar">
-      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
-      <nav aria-label="Main navigation"><ul class="nav-links">
-        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
-        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
-        <li><a href="login.html" aria-current="page">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
-      </ul></nav>
-    </header>
-    <main>
-      <section class="auth-section" aria-labelledby="login-title">
-        <div class="auth-card auth-card-compact">
-          <p class="eyebrow">Welcome back</p>
-          <h1 id="login-title">Log in to Cravely</h1>
-          <p class="auth-intro">Log in to explore recipes and keep your favorites in one place.</p>
-          <form>
-            <div class="form-group">
-              <label for="login-email">Email <span class="required" aria-label="required">*</span></label>
-              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-            </div>
-            <div class="form-group">
-              <label for="login-password">Password <span class="required" aria-label="required">*</span></label>
-              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
-            </div>
-            <div class="form-group">
-              <label for="login-role">Role <span class="required" aria-label="required">*</span></label>
-              <select id="login-role" name="role" required>
-                <option value="" selected disabled>Choose your account type</option>
-                <option value="user">Regular user</option>
-                <option value="admin">Administrator</option>
-              </select>
-            </div>
-            <button type="button" class="btn btn-primary auth-submit">Log in</button>
-          </form>
-          <p class="auth-switch">New to Cravely? <a href="signup.html">Create an account</a></p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Cravely</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <a href="index.html" class="auth-logo">
+        <img src="images/logo.png" alt="Cravely Logo" onerror="this.style.display='none'" />
+        <span>Cravely</span>
+      </a>
+
+      <h2>Welcome Back</h2>
+      <p class="auth-subtitle">Log in to access your saved recipes and dashboard.</p>
+
+      <div id="auth-message" class="auth-message" aria-live="polite"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="chef@cravely.com"
+            required
+          />
         </div>
-      </section>
-    </main>
-    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
-  </body>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="login-password">Show</button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="remember-me" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-auth">Log In</button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account? <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // إظهار وإخفاء كلمة المرور
+    document.querySelectorAll(".toggle-password").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        btn.textContent = isPassword ? "Hide" : "Show";
+      });
+    });
+
+    // رسالة نسيان كلمة المرور
+    document.getElementById("forgot-password").addEventListener("click", (e) => {
+      e.preventDefault();
+      showMessage("Password reset link has been simulated. Please use your registered credentials.", "info");
+    });
+
+    function showMessage(text, type) {
+      const msgBox = document.getElementById("auth-message");
+      msgBox.textContent = text;
+      msgBox.className = `auth-message ${type}`;
+      msgBox.style.display = "block";
+    }
+
+    // التحقق من تسجيل الدخول
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      if (!email || !password) {
+        showMessage("Please fill in both email and password.", "error");
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        showMessage("Please enter a valid email address.", "error");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("cravely_users") || "[]");
+      const matchedUser = users.find((u) => u.email === email && u.password === password);
+
+      if (!matchedUser) {
+        showMessage("Invalid email or password. Please try again or sign up first.", "error");
+        return;
+      }
+
+      // حفظ جلسة المستخدم الحالي
+      localStorage.setItem("cravely_current_user", JSON.stringify({
+        name: matchedUser.name,
+        email: matchedUser.email
+      }));
+
+      showMessage(`Welcome back, ${matchedUser.name}! Redirecting to dashboard...`, "success");
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1000);
+    });
+  </script>
+</body>
 </html>
