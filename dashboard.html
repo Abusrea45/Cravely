@@ -1,55 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cravely | Admin dashboard</title>
-    <link rel="icon" type="image/png" href="images/icon.jpg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/dashbord.css" />
-    <link rel="stylesheet" href="css/site.css" />
-  </head>
-  <body class="admin-page">
-    <header class="navbar">
-      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
-      <nav aria-label="Main navigation"><ul class="nav-links">
-        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
-        <li><a href="dashboard.html" aria-current="page">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
-        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
-      </ul></nav>
-    </header>
-    <div class="admin-layout">
-      <aside class="sidebar">
-        <h2>Admin panel</h2>
-        <nav aria-label="Administrator pages"><a href="dashboard.html" class="active" aria-current="page">Recipe collection</a><a href="recipe-form.html">Add a recipe</a><a href="browse.html">Public catalogue</a></nav>
-      </aside>
-      <main class="main-content">
-        <div class="header"><div><p class="eyebrow">Administrator view</p><h1>Recipe management</h1></div><a href="recipe-form.html" class="btn btn-primary">+ Add recipe</a></div>
-        <p class="browse-intro">Manage the recipes in your collection.</p>
-        <div class="stats-grid">
-          <section class="stat-card"><h2>Total recipes</h2><p class="number">8</p></section>
-          <section class="stat-card"><h2>Most saved</h2><p class="number">Bechamel Pasta</p></section>
-          <section class="stat-card"><h2>Course options</h2><p class="number">3</p></section>
-        </div>
-        <section class="recipes-section" aria-labelledby="collection-title">
-          <div class="section-tools"><div><h2 id="collection-title">Recipe collection</h2><p class="muted-copy">Browse and manage all recipes.</p></div>
-            <form class="dashboard-search" action="dashboard.html" method="get"><label class="visually-hidden" for="admin-query">Search recipes</label><input id="admin-query" name="q" type="search" placeholder="Search recipe names" /><button class="btn btn-outline" type="submit">Search</button></form>
-          </div>
-          <div class="table-wrap"><table class="admin-table"><thead><tr><th scope="col">Recipe</th><th scope="col">Course</th><th scope="col">Prep time</th><th scope="col">Recipe ID</th><th scope="col">Actions</th></tr></thead><tbody>
-            <tr><th scope="row">Classic Bechamel Pasta</th><td>Main Course</td><td>45 min</td><td>#101</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-            <tr><th scope="row">Fresh Caesar Salad</th><td>Appetizer</td><td>15 min</td><td>#102</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-            <tr><th scope="row">Chocolate Cake</th><td>Dessert</td><td>50 min</td><td>#103</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-            <tr><th scope="row">Warm Vegetable Soup</th><td>Main Course</td><td>30 min</td><td>#104</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-            <tr><th scope="row">Spicy Chicken Curry</th><td>Main Course</td><td>40 min</td><td>#105</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-            <tr><th scope="row">Tropical Fruit Salad</th><td>Dessert</td><td>15 min</td><td>#106</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
-          </tbody></table></div>
-          <p class="table-empty-state"><strong>No matching recipes.</strong> This empty state can be shown when a search has no results.</p>
-        </section>
-      </main>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Recipe Management</title>
+  <link rel="stylesheet" href="./css/dashbord.css">
+  <style>
+    /* Change this one value to match your theme's orange */
+    :root { --accent: #e67e22; --accent-dark: #cf6d17; --accent-soft: #fdf1e6; }
+
+    #form-modal .modal-card,
+    #confirm-modal .modal-card {
+      width: 92%; max-width: 420px; background: #fff;
+      border-radius: 14px; padding: 24px;
+      border-top: 6px solid var(--accent);
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+      animation: pop .18s ease-out;
+    }
+    @keyframes pop { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    #form-modal h3, #confirm-modal h3 { color: var(--accent); font-size: 1.25rem; }
+
+    #form-modal input[type="text"],
+    #form-modal input[type="number"],
+    #form-modal select {
+      padding: 10px 12px !important; border: 1.5px solid #e3e3e3; border-radius: 8px;
+      font-size: .95rem; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    #form-modal input:focus, #form-modal select:focus {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    #form-modal input[type="file"]::file-selector-button {
+      background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent);
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; margin-right: 8px;
+    }
+    #form-modal label { color: #555; font-weight: 600; }
+
+    #form-modal .modal-actions,
+    #confirm-modal .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+
+    #form-modal .action-btn, #confirm-modal .action-btn {
+      padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    #form-modal .action-btn:active, #confirm-modal .action-btn:active { transform: scale(.97); }
+    #form-modal .btn-save, #confirm-modal .btn-confirm { background: var(--accent); color: #fff; }
+    #form-modal .btn-save:hover, #confirm-modal .btn-confirm:hover { background: var(--accent-dark); }
+    .btn-cancel { background: #eee; color: #444; }
+    .btn-cancel:hover { background: #e0e0e0; }
+
+    #confirm-modal .modal-card { text-align: center; }
+    #confirm-modal .confirm-icon {
+      width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 1.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #confirm-modal p { margin-top: 8px; color: #666; font-size: .92rem; line-height: 1.5; }
+    #confirm-modal .modal-actions { justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Admin Panel</h2>
+    <nav>
+      <a href="#" class="active">Manage Recipes</a>
+      <a href="#">Users</a>
+      <a href="#">Analytics</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="header">
+      <h1>Recipe Management</h1>
     </div>
-    <section class="modal-overlay" id="delete-confirmation" aria-labelledby="delete-title" aria-modal="true" role="dialog">
-      <div class="modal-card"><h2 id="delete-title">Delete this recipe?</h2><p class="modal-text">Are you sure you want to delete this recipe? This action cannot be undone.</p><div class="modal-actions"><a href="dashboard.html" class="btn btn-cancel">Cancel</a><a href="dashboard.html" class="btn btn-danger">Delete recipe</a></div></div>
+
+    <!-- Stats Section (all values are calculated from the data) -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Recipes</h3>
+        <div class="number" id="total-recipes">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Most Saved</h3>
+        <div class="number" id="most-saved">-</div>
+      </div>
+      <div class="stat-card">
+        <h3>Active Users</h3>
+        <div class="number" id="active-users">0</div>
+      </div>
+    </div>
+
+    <!-- Recipes Cards Section -->
+    <section class="recipes-section">
+      <div class="section-tools">
+        <input type="text" id="search-input" class="search-input" placeholder="Search by recipe name or category...">
+        <button class="btn-add" id="add-btn">+ Add New Recipe</button>
+      </div>
+
+      <div class="recipes-grid" id="recipes-container">
+        <!-- Populated dynamically via JS -->
+      </div>
     </section>
-    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
-  </body>
+  </main>
+
+  <!-- Add / Edit Modal (reuses your existing modal classes) -->
+  <div class="modal-overlay" id="form-modal">
+    <div class="modal-card">
+      <h3 id="form-title">Add Recipe</h3>
+      <form id="recipe-form" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <input type="text" id="f-title" placeholder="Recipe title" required style="padding:8px;">
+        <select id="f-category" required style="padding:8px;"></select>
+        <input type="number" id="f-prep" placeholder="Prep time (minutes)" min="1" required style="padding:8px;">
+        <label style="font-size:0.85rem;">Recipe Image (pick one or upload)</label>
+        <div id="image-picker" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); gap:8px; max-height:170px; overflow-y:auto; padding:2px;"></div>
+        <input type="file" id="f-upload" accept="image/*" style="font-size:0.8rem;">
+        <div class="modal-actions">
+          <button type="submit" class="action-btn btn-save">Save</button>
+          <button type="button" class="action-btn btn-cancel" id="form-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation (styled replacement for confirm()) -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-card">
+      <div class="confirm-icon">🗑️</div>
+      <h3>Confirm Deletion</h3>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="action-btn btn-confirm" id="confirm-yes">Yes, Delete</button>
+        <button class="action-btn btn-cancel" id="confirm-no">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'recipes_data';
+    const CATEGORIES = ['Main Dishes', 'Salads', 'Desserts', 'Soups', 'Beverages'];
+    const ACTIVE_USERS = 128; // replace later with a value from your backend
+
+    const defaultRecipes = [
+      { id: 101, title: "Classic Bechamel Pasta", category: "Main Dishes", prepTime: 45, saves: 120, image: "images/Bechamel Pasta.jpg" },
+      { id: 102, title: "Fresh Caesar Salad", category: "Salads", prepTime: 15, saves: 60, image: "images/Caesar Salad.jpg" },
+      { id: 103, title: "Luxury Chocolate Cake", category: "Desserts", prepTime: 30, saves: 85, image: "images/Chocolate Cake.jpg" },
+      { id: 104, title: "Healthy Warm Vegetable Soup", category: "Soups", prepTime: 20, saves: 40, image: "images/Warm Vegetable Soup.jpg" },
+      { id: 105, title: "Spicy Chicken Curry", category: "Main Dishes", prepTime: 50, saves: 70, image: "images/Spicy Chicken Curry.jpg" },
+      { id: 106, title: "Classic Margherita Pizza", category: "Main Dishes", prepTime: 25, saves: 95, image: "images/Classic Margherita Pizza.jpg" },
+      { id: 107, title: "Refreshing Lemonade", category: "Beverages", prepTime: 10, saves: 30, image: "images/Refreshing Lemonade.jpg" },
+      { id: 108, title: "Tropical Fruit Salad", category: "Salads", prepTime: 15, saves: 25, image: "images/Tropical Fruit Salad.jpg" }
+    ];
+
+    // Load from localStorage so changes survive a page refresh
+    let recipes = loadRecipes();
+    let editingId = null;
+
+    // Browsers can't read a folder, so list your images/ files here.
+    // When you add a new file to the folder, add its path to this list
+    // (or load this list from your backend later).
+    const IMAGES = [
+      "images/Bechamel Pasta.jpg",
+      "images/Caesar Salad.jpg",
+      "images/Chocolate Cake.jpg",
+      "images/Warm Vegetable Soup.jpg",
+      "images/Spicy Chicken Curry.jpg",
+      "images/Classic Margherita Pizza.jpg",
+      "images/Refreshing Lemonade.jpg",
+      "images/Tropical Fruit Salad.jpg"
+    ];
+    let selectedImage = '';
+    let imageTouched = false; // true once the user picks an image manually
+
+    function renderImagePicker() {
+      const picker = document.getElementById('image-picker');
+      // Show the folder images + the current one if it's custom (uploaded)
+      const list = selectedImage && !IMAGES.includes(selectedImage)
+        ? [selectedImage, ...IMAGES] : IMAGES;
+
+      picker.innerHTML = '';
+      list.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.title = src.startsWith('data:') ? 'Uploaded image' : src.split('/').pop();
+        const active = src === selectedImage;
+        img.style.cssText = `width:100%; height:60px; object-fit:cover; border-radius:6px; cursor:pointer; border:3px solid ${active ? '#e67e22' : 'transparent'};`;
+        img.addEventListener('click', () => {
+          selectedImage = src;
+          imageTouched = true;
+          renderImagePicker();
+        });
+        picker.appendChild(img);
+      });
+    }
+
+    // Suggest an image from the title (e.g. "Pasta" -> Bechamel Pasta.jpg)
+    function suggestImage(title) {
+      if (imageTouched) return;
+      const t = title.toLowerCase();
+      let best = '', bestScore = 0;
+      IMAGES.forEach(src => {
+        const words = src.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase()
+          .split(/\s+/).filter(w => w.length > 2);
+        const score = words.filter(w => t.includes(w)).length;
+        if (score > bestScore) { best = src; bestScore = score; }
+      });
+      if (best) { selectedImage = best; renderImagePicker(); }
+    }
+
+    // Upload a new image: resized and stored as a data URL
+    function handleUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 600, ratio = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = img.width * ratio; c.height = img.height * ratio;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          selectedImage = c.toDataURL('image/jpeg', 0.8);
+          imageTouched = true;
+          renderImagePicker();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadRecipes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved)) return saved;
+      } catch (e) {}
+      return [...defaultRecipes];
+    }
+
+    function saveRecipes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+    }
+
+    function escapeHTML(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ---------- Render ----------
+    function renderRecipes(data = recipes) {
+      const container = document.getElementById('recipes-container');
+      container.innerHTML = '';
+
+      if (data.length === 0) {
+        container.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">No matching recipes found.</p>`;
+      }
+
+      data.forEach(recipe => {
+        const card = document.createElement('div');
+        card.className = 'recipe-card';
+        card.innerHTML = `
+          <div class="recipe-img-container">
+            <img src="${escapeHTML(recipe.image || '')}" alt="${escapeHTML(recipe.title)}"
+                 onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23ddd%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23888%22>No Image</text></svg>'">
+            <span class="recipe-badge">${escapeHTML(recipe.category)}</span>
+          </div>
+          <div class="recipe-body">
+            <h3 class="recipe-title">${escapeHTML(recipe.title)}</h3>
+            <span class="recipe-info">⏱️ Prep Time: ${recipe.prepTime} mins</span>
+            <span class="recipe-info">🆔 Recipe ID: #${recipe.id}</span>
+          </div>
+          <div class="recipe-footer">
+            <button class="action-btn btn-edit" data-action="edit" data-id="${recipe.id}">Edit</button>
+            <button class="action-btn btn-delete" data-action="delete" data-id="${recipe.id}">Delete</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('total-recipes').textContent = recipes.length;
+      document.getElementById('active-users').textContent = ACTIVE_USERS;
+
+      const top = recipes.reduce((a, b) => (b.saves > (a?.saves ?? -1) ? b : a), null);
+      document.getElementById('most-saved').textContent = top ? top.title : '-';
+    }
+
+    // ---------- Search ----------
+    function filterRecipes() {
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
+      renderRecipes(recipes.filter(r =>
+        r.title.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)
+      ));
+    }
+
+    // ---------- Delete (with confirm alert) ----------
+    function showConfirm(message) {
+      return new Promise(resolve => {
+        const modal = document.getElementById('confirm-modal');
+        document.getElementById('confirm-message').textContent = message;
+        modal.style.display = 'flex';
+
+        const finish = result => {
+          modal.style.display = 'none';
+          document.getElementById('confirm-yes').onclick = null;
+          document.getElementById('confirm-no').onclick = null;
+          modal.onclick = null;
+          document.removeEventListener('keydown', onKey);
+          resolve(result);
+        };
+        const onKey = e => { if (e.key === 'Escape') finish(false); };
+
+        document.getElementById('confirm-yes').onclick = () => finish(true);
+        document.getElementById('confirm-no').onclick = () => finish(false);
+        modal.onclick = e => { if (e.target === modal) finish(false); };
+        document.addEventListener('keydown', onKey);
+      });
+    }
+
+    async function deleteRecipe(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+
+      const ok = await showConfirm(`Are you sure you want to delete "${recipe.title}"? This action cannot be undone.`);
+      if (!ok) return;
+
+      recipes = recipes.filter(r => r.id !== id);
+      saveRecipes();
+      filterRecipes();
+    }
+
+    // ---------- Add / Edit ----------
+    function openForm(id = null) {
+      editingId = id;
+      const recipe = id !== null ? recipes.find(r => r.id === id) : null;
+
+      document.getElementById('form-title').textContent = recipe ? 'Edit Recipe' : 'Add Recipe';
+      document.getElementById('f-title').value = recipe ? recipe.title : '';
+      document.getElementById('f-category').value = recipe ? recipe.category : CATEGORIES[0];
+      document.getElementById('f-prep').value = recipe ? recipe.prepTime : '';
+      selectedImage = recipe ? recipe.image : '';
+      imageTouched = !!recipe; // when editing, keep the current image unless changed
+      document.getElementById('f-upload').value = '';
+      renderImagePicker();
+      document.getElementById('form-modal').style.display = 'flex';
+    }
+
+    function closeForm() {
+      editingId = null;
+      document.getElementById('form-modal').style.display = 'none';
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const data = {
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        prepTime: parseInt(document.getElementById('f-prep').value, 10),
+        image: selectedImage
+      };
+      if (!data.title || !data.prepTime) return;
+
+      if (editingId !== null) {
+        recipes = recipes.map(r => r.id === editingId ? { ...r, ...data } : r);
+      } else {
+        const newId = recipes.length ? Math.max(...recipes.map(r => r.id)) + 1 : 101;
+        recipes.push({ id: newId, saves: 0, ...data });
+      }
+
+      saveRecipes();
+      closeForm();
+      filterRecipes();
+    }
+
+    // ---------- Events ----------
+    document.getElementById('recipes-container').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      if (btn.dataset.action === 'delete') deleteRecipe(id);
+      if (btn.dataset.action === 'edit') openForm(id);
+    });
+
+    document.getElementById('search-input').addEventListener('input', filterRecipes);
+    document.getElementById('add-btn').addEventListener('click', () => openForm());
+    document.getElementById('f-title').addEventListener('input', e => suggestImage(e.target.value));
+    document.getElementById('f-upload').addEventListener('change', e => handleUpload(e.target.files[0]));
+    document.getElementById('form-modal').addEventListener('click', e => { if (e.target.id === 'form-modal') closeForm(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeForm(); });
+    document.getElementById('form-cancel').addEventListener('click', closeForm);
+    document.getElementById('recipe-form').addEventListener('submit', handleFormSubmit);
+
+    // ---------- Init ----------
+    document.getElementById('f-category').innerHTML =
+      CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+    renderRecipes();
+  </script>
+</body>
 </html>
