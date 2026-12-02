@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | Admin dashboard</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashbord.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body class="admin-page">
+    <header class="navbar">
+      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
+      <nav aria-label="Main navigation"><ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
+        <li><a href="dashboard.html" aria-current="page">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
+        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
+      </ul></nav>
+    </header>
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <h2>Admin panel</h2>
+        <nav aria-label="Administrator pages"><a href="dashboard.html" class="active" aria-current="page">Recipe collection</a><a href="recipe-form.html">Add a recipe</a><a href="browse.html">Public catalogue</a></nav>
+      </aside>
+      <main class="main-content">
+        <div class="header"><div><p class="eyebrow">Administrator view</p><h1>Recipe management</h1></div><a href="recipe-form.html" class="btn btn-primary">+ Add recipe</a></div>
+        <p class="browse-intro">Manage the recipes in your collection.</p>
+        <div class="stats-grid">
+          <section class="stat-card"><h2>Total recipes</h2><p class="number">8</p></section>
+          <section class="stat-card"><h2>Most saved</h2><p class="number">Bechamel Pasta</p></section>
+          <section class="stat-card"><h2>Course options</h2><p class="number">3</p></section>
+        </div>
+        <section class="recipes-section" aria-labelledby="collection-title">
+          <div class="section-tools"><div><h2 id="collection-title">Recipe collection</h2><p class="muted-copy">Browse and manage all recipes.</p></div>
+            <form class="dashboard-search" action="dashboard.html" method="get"><label class="visually-hidden" for="admin-query">Search recipes</label><input id="admin-query" name="q" type="search" placeholder="Search recipe names" /><button class="btn btn-outline" type="submit">Search</button></form>
+          </div>
+          <div class="table-wrap"><table class="admin-table"><thead><tr><th scope="col">Recipe</th><th scope="col">Course</th><th scope="col">Prep time</th><th scope="col">Recipe ID</th><th scope="col">Actions</th></tr></thead><tbody>
+            <tr><th scope="row">Classic Bechamel Pasta</th><td>Main Course</td><td>45 min</td><td>#101</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+            <tr><th scope="row">Fresh Caesar Salad</th><td>Appetizer</td><td>15 min</td><td>#102</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+            <tr><th scope="row">Chocolate Cake</th><td>Dessert</td><td>50 min</td><td>#103</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+            <tr><th scope="row">Warm Vegetable Soup</th><td>Main Course</td><td>30 min</td><td>#104</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+            <tr><th scope="row">Spicy Chicken Curry</th><td>Main Course</td><td>40 min</td><td>#105</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+            <tr><th scope="row">Tropical Fruit Salad</th><td>Dessert</td><td>15 min</td><td>#106</td><td class="table-actions"><a class="action-btn btn-edit" href="edit-recipe.html">Edit</a><a class="action-btn btn-delete" href="#delete-confirmation">Delete</a></td></tr>
+          </tbody></table></div>
+          <p class="table-empty-state"><strong>No matching recipes.</strong> This empty state can be shown when a search has no results.</p>
+        </section>
+      </main>
+    </div>
+    <section class="modal-overlay" id="delete-confirmation" aria-labelledby="delete-title" aria-modal="true" role="dialog">
+      <div class="modal-card"><h2 id="delete-title">Delete this recipe?</h2><p class="modal-text">Are you sure you want to delete this recipe? This action cannot be undone.</p><div class="modal-actions"><a href="dashboard.html" class="btn btn-cancel">Cancel</a><a href="dashboard.html" class="btn btn-danger">Delete recipe</a></div></div>
+    </section>
+    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+  </body>
+</html>

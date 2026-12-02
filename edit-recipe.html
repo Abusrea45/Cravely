@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | Edit a recipe</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body class="guest">
+    <header class="navbar">
+      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
+      <nav aria-label="Main navigation"><ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
+        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
+        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
+      </ul></nav>
+    </header>
+    <main>
+      <section class="auth-section" aria-labelledby="edit-recipe-title">
+        <div class="auth-card recipe-form-card">
+          <p class="eyebrow">Administrator · Recipe #101</p><h1 id="edit-recipe-title">Edit recipe</h1>
+          <p class="auth-intro">Update the recipe details and ingredients.</p>
+          <form>
+            <div class="form-group"><label for="edit-recipe-name">Recipe name <span class="required" aria-label="required">*</span></label><input id="edit-recipe-name" name="name" type="text" placeholder="Enter the recipe name" required /></div>
+            <div class="form-group"><label for="edit-recipe-course">Course <span class="required" aria-label="required">*</span></label><select id="edit-recipe-course" name="course" required><option value="" selected disabled>Choose a course</option><option>Appetizer</option><option>Main Course</option><option>Dessert</option></select></div>
+            <fieldset class="ingredient-fields"><legend>Ingredients <span class="required" aria-label="required">*</span></legend>
+              <div class="ingredient-row"><div><label for="edit-ingredient-1">Ingredient name</label><input id="edit-ingredient-1" name="ingredient-1" type="text" placeholder="Ingredient name" required /></div><div><label for="edit-quantity-1">Quantity</label><input id="edit-quantity-1" name="quantity-1" type="text" placeholder="Quantity" required /></div></div>
+              <div class="ingredient-row"><div><label for="edit-ingredient-2">Ingredient name</label><input id="edit-ingredient-2" name="ingredient-2" type="text" placeholder="Ingredient name" /></div><div><label for="edit-quantity-2">Quantity</label><input id="edit-quantity-2" name="quantity-2" type="text" placeholder="Quantity" /></div></div>
+              <div class="ingredient-row"><div><label for="edit-ingredient-3">Ingredient name</label><input id="edit-ingredient-3" name="ingredient-3" type="text" placeholder="Ingredient name" /></div><div><label for="edit-quantity-3">Quantity</label><input id="edit-quantity-3" name="quantity-3" type="text" placeholder="Quantity" /></div></div>
+            </fieldset>
+            <div class="form-group"><label for="edit-instructions">Description and instructions <span class="required" aria-label="required">*</span></label><textarea id="edit-instructions" name="instructions" rows="6" placeholder="Update the recipe description and preparation steps." required></textarea></div>
+            <div class="form-actions"><a href="dashboard.html" class="btn btn-outline">Cancel</a><button type="button" class="btn btn-primary">Save changes</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+  </body>
+</html>
