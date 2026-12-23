@@ -1,2 +1,80 @@
 {% extends 'base.html' %}
-{% block content %}<h1>Recipe Finder</h1>{% endblock %}
+{% load static %}
+
+{% block title %}Cravely | Home{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero">
+    <p class="eyebrow">Good food, shared simply</p>
+    <h1>Find your next favorite recipe</h1>
+    <p>Explore home-cooked inspiration, browse by course, and keep your favorite dishes close.</p>
+    <div class="hero-buttons">
+      {% if user.is_authenticated %}
+        {% if user.role == 'admin' %}
+          <a href="{% url 'manage_list' %}" class="btn btn-primary">Admin dashboard</a>
+          <a href="{% url 'create' %}" class="btn btn-outline">Add recipe</a>
+        {% else %}
+          <a href="{% url 'browse' %}" class="btn btn-primary">Explore recipes</a>
+          <a href="{% url 'favorites' %}" class="btn btn-outline">My favorites</a>
+        {% endif %}
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary">Log in</a>
+        <a href="{% url 'signup' %}" class="btn btn-outline">Create an account</a>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if user.is_authenticated and user.role == 'user' %}
+  <section class="search-strip" aria-label="Recipe search">
+    <div class="container">
+      <form class="search-bar" action="{% url 'browse' %}" method="get">
+        <label class="visually-hidden" for="home-query">Search by recipe name</label>
+        <input id="home-query" name="name" type="search" placeholder="Search recipes by name">
+        <label class="visually-hidden" for="home-course">Course</label>
+        <select id="home-course" name="course">
+          <option value="">All courses</option>
+          {% for value, label in courses %}
+            <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Search recipes</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Explore the collection</p>
+      <h2 class="section-title">Browse by course</h2>
+      <div class="grid">
+        <a href="{% url 'browse' %}?course=Appetizer" class="course-card">
+          <div class="course-img"><img src="{% static 'images/appetizer.jpg' %}" alt="A table of appetizers"></div>
+          <div class="course-body"><h3>Appetizers</h3><p>Small bites to begin the meal.</p><span class="course-link">Explore recipes →</span></div>
+        </a>
+        <a href="{% url 'browse' %}?course=Main%20Course" class="course-card">
+          <div class="course-img"><img src="{% static 'images/main-course.jpg' %}" alt="A freshly prepared main course"></div>
+          <div class="course-body"><h3>Main courses</h3><p>Comforting dishes for lunch or dinner.</p><span class="course-link">Explore recipes →</span></div>
+        </a>
+        <a href="{% url 'browse' %}?course=Dessert" class="course-card">
+          <div class="course-img"><img src="{% static 'images/dessert.jpg' %}" alt="A selection of desserts"></div>
+          <div class="course-body"><h3>Desserts</h3><p>Sweet endings for every occasion.</p><span class="course-link">Explore recipes →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section section-alt">
+    <div class="container">
+      <p class="eyebrow">A simple way to get inspired</p>
+      <h2 class="section-title">Discover, cook, enjoy</h2>
+      <div class="steps">
+        <div class="step-item"><span class="step-number">01</span><h3>Find an idea</h3><p>Browse recipes by name, ingredient, or course.</p></div>
+        <div class="step-item"><span class="step-number">02</span><h3>Follow the steps</h3><p>Open a recipe to read its ingredients and instructions.</p></div>
+        <div class="step-item"><span class="step-number">03</span><h3>Keep your favorites</h3><p>Save recipes and find them again in your collection.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
