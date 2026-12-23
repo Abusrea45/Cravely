@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | Log in</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body class="guest">
+    <header class="navbar">
+      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
+      <nav aria-label="Main navigation"><ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html">My favorites</a></li>
+        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
+        <li><a href="login.html" aria-current="page">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
+      </ul></nav>
+    </header>
+    <main>
+      <section class="auth-section" aria-labelledby="login-title">
+        <div class="auth-card auth-card-compact">
+          <p class="eyebrow">Welcome back</p>
+          <h1 id="login-title">Log in to Cravely</h1>
+          <p class="auth-intro">Log in to explore recipes and keep your favorites in one place.</p>
+          <form>
+            <div class="form-group">
+              <label for="login-email">Email <span class="required" aria-label="required">*</span></label>
+              <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password <span class="required" aria-label="required">*</span></label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </div>
+            <div class="form-group">
+              <label for="login-role">Role <span class="required" aria-label="required">*</span></label>
+              <select id="login-role" name="role" required>
+                <option value="" selected disabled>Choose your account type</option>
+                <option value="user">Regular user</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary auth-submit">Log in</button>
+          </form>
+          <p class="auth-switch">New to Cravely? <a href="signup.html">Create an account</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+  </body>
+</html>

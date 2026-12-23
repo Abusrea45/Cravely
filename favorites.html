@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cravely | My favorites</title>
+    <link rel="icon" type="image/png" href="images/icon.jpg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/browse.css" />
+    <link rel="stylesheet" href="css/favorites.css" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body class="browse-page favorites-page">
+    <header class="navbar">
+      <a href="index.html" class="brand"><img src="images/logo.png" alt="Cravely" class="brand-logo" /></a>
+      <nav aria-label="Main navigation"><ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="browse.html">Browse recipes</a></li><li><a href="favorites.html" aria-current="page">My favorites</a></li>
+        <li><a href="dashboard.html">Admin dashboard</a></li><li><a href="recipe-form.html">Add recipe</a></li>
+        <li><a href="login.html">Log in</a></li><li><a class="btn btn-primary" href="signup.html">Sign up</a></li>
+      </ul></nav>
+    </header>
+    <main>
+      <section class="browse-content" aria-labelledby="favorites-heading">
+        <div class="browse-heading"><div><p class="eyebrow">Your collection</p><h1 id="favorites-heading">My favorites</h1></div><p class="browse-intro">Your saved recipes, all in one place.</p></div>
+        <div class="recipe-grid favorites-list">
+          <article class="browse-recipe-card favorite-card">
+            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Bechamel Pasta.jpg" alt="Classic Bechamel Pasta" /><span class="browse-recipe-category">Main Course</span></div>
+            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>45 min</span><span>4 servings</span></div><h2 class="browse-recipe-title">Classic Bechamel Pasta</h2><p class="browse-recipe-description">Tender pasta baked in a creamy, golden bechamel sauce.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
+              <div class="favorite-toggle"><input id="saved-pasta" type="checkbox" checked /><label for="saved-pasta"><span class="saved-label">♥ Remove from favorites</span><span class="unsaved-label">♡ Add to favorites</span></label></div>
+            </div>
+          </article>
+          <article class="browse-recipe-card favorite-card">
+            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Chocolate Cake.jpg" alt="Chocolate Cake" /><span class="browse-recipe-category">Dessert</span></div>
+            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>50 min</span><span>8 servings</span></div><h2 class="browse-recipe-title">Chocolate Cake</h2><p class="browse-recipe-description">A soft, rich chocolate cake for a satisfying treat.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
+              <div class="favorite-toggle"><input id="saved-cake" type="checkbox" checked /><label for="saved-cake"><span class="saved-label">♥ Remove from favorites</span><span class="unsaved-label">♡ Add to favorites</span></label></div>
+            </div>
+          </article>
+          <article class="browse-recipe-card favorite-card">
+            <div class="browse-recipe-image-wrap"><img class="browse-recipe-image" src="images/Caesar Salad.jpg" alt="Fresh Caesar Salad" /><span class="browse-recipe-category">Appetizer</span></div>
+            <div class="browse-recipe-body"><div class="browse-recipe-meta"><span>15 min</span><span>2 servings</span></div><h2 class="browse-recipe-title">Fresh Caesar Salad</h2><p class="browse-recipe-description">Crisp romaine with crunchy croutons and creamy dressing.</p><a class="browse-recipe-action" href="recipe-details.html"><span>View recipe</span><span aria-hidden="true">→</span></a>
+              <div class="favorite-toggle"><input id="saved-salad" type="checkbox" checked /><label for="saved-salad"><span class="saved-label">♥ Remove from favorites</span><span class="unsaved-label">♡ Add to favorites</span></label></div>
+            </div>
+          </article>
+        </div>
+        <section class="empty-state favorites-empty" aria-live="polite">
+          <span class="empty-state-icon" aria-hidden="true">♡</span><h2>No favorites yet</h2><p>Browse recipes and select a heart to add one to your collection.</p><a class="btn btn-primary" href="browse.html">Browse recipes</a>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+  </body>
+</html>
