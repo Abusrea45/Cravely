@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Cravely | Access denied{% endblock %}
+
+{% block content %}
+<main class="section">
+  <div class="container">
+    <section class="empty-state">
+      <h3>403: Access denied</h3>
+      <p>You don't have permission to open this page.</p>
+      <a href="{% url 'home' %}" class="btn btn-primary">Back to home</a>
+    </section>
+  </div>
+</main>
+{% endblock %}
