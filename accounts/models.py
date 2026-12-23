@@ -8,3 +8,5 @@ class User(AbstractUser):
         ADMIN = 'admin', 'Administrator'
 
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.USER)
+
+    REQUIRED_FIELDS = AbstractUser.REQUIRED_FIELDS + ['role']
