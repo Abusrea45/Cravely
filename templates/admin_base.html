@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/dashbord.css' %}">{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block layout %}
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h2>Admin panel</h2>
+    <nav aria-label="Administrator pages">
+      {% with page=request.resolver_match.url_name %}
+      <a href="{% url 'manage_list' %}" {% if page == 'manage_list' %}class="active" aria-current="page"{% endif %}>Recipe collection</a>
+      <a href="{% url 'recipe_add' %}" {% if page == 'recipe_add' %}class="active" aria-current="page"{% endif %}>Add a recipe</a>
+      {% endwith %}
+    </nav>
+  </aside>
+  <main class="main-content">
+    {% include '_messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% block dialogs %}{% endblock %}
+{% endblock %}

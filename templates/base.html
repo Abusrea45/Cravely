@@ -1,0 +1,18 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Cravely{% endblock %}</title>
+  <link rel="icon" href="{% static 'images/icon.jpg' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block css %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include '_navbar.html' %}
+  {% block layout %}<main>{% include '_messages.html' %}{% block content %}{% endblock %}</main>{% endblock %}
+  <footer class="footer">© 2026 Cravely. All rights reserved.</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

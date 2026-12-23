@@ -1,0 +1,7 @@
+<fieldset class="ingredient">
+  {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+  {{ f.non_field_errors }}
+  {% for field in f.visible_fields %}
+    <p>{{ field.label_tag }} {{ field }} {{ field.errors }}</p>
+  {% endfor %}
+</fieldset>

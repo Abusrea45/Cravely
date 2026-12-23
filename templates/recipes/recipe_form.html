@@ -1,0 +1,26 @@
+{% extends 'admin_base.html' %}
+{% load static %}
+{% block content %}
+<h1>{% if editing %}Edit recipe{% else %}Add recipe{% endif %}</h1>
+<form method="post" id="recipe-form" data-check-url="{% url 'check_name' %}" data-recipe-id="{{ recipe_id|default:'' }}">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <p>{{ field.label_tag }} {{ field }} {{ field.errors }}</p>
+  {% endfor %}
+
+  <h2>Ingredients</h2>
+  {{ formset.management_form }}
+  {{ formset.non_form_errors }}
+  <div id="ingredients">
+    {% for f in formset %}{% include 'recipes/_ingredient.html' %}{% endfor %}
+  </div>
+  <template id="empty-ingredient">
+    {% with f=formset.empty_form %}{% include 'recipes/_ingredient.html' %}{% endwith %}
+  </template>
+  <button type="button" id="add-ingredient">Add ingredient</button>
+  <button type="submit">Save recipe</button>
+  <a href="{% url 'manage_list' %}">Cancel</a>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/recipe_form.js' %}"></script>{% endblock %}

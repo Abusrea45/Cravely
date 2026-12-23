@@ -1,0 +1,21 @@
+{% load static %}
+{% url 'browse' as browse_url %}{% url 'favorites' as favorites_url %}{% url 'signup' as signup_url %}
+<header class="navbar">
+  <a href="{% url 'home' %}" class="brand"><img src="{% static 'images/logo.png' %}" alt="Cravely" class="brand-logo"></a>
+  <nav aria-label="Main navigation"><ul class="nav-links">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    {% if user.is_authenticated %}
+      {% if user.role == 'admin' %}
+        <li><a href="{% url 'manage_list' %}">Admin dashboard</a></li>
+        <li><a href="{% url 'recipe_add' %}">Add recipe</a></li>
+      {% else %}
+        {% if browse_url %}<li><a href="{{ browse_url }}">Browse recipes</a></li>{% endif %}
+        {% if favorites_url %}<li><a href="{{ favorites_url }}">My favorites</a></li>{% endif %}
+      {% endif %}
+      <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline">Log out</button></form></li>
+    {% else %}
+      <li><a href="{% url 'login' %}">Log in</a></li>
+      {% if signup_url %}<li><a class="btn btn-primary" href="{{ signup_url }}">Sign up</a></li>{% endif %}
+    {% endif %}
+  </ul></nav>
+</header>

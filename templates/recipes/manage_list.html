@@ -1,0 +1,55 @@
+{% extends 'admin_base.html' %}
+{% block title %}Cravely | Admin dashboard{% endblock %}
+{% block content %}
+<div class="header">
+  <div><p class="eyebrow">Administrator view</p><h1>Recipe management</h1></div>
+  <a href="{% url 'recipe_add' %}" class="btn btn-primary">+ Add recipe</a>
+</div>
+<p class="browse-intro">Manage the recipes in your collection.</p>
+<div class="stats-grid">
+  <section class="stat-card"><h2>Total recipes</h2><p class="number">{{ total }}</p></section>
+  <section class="stat-card"><h2>Most saved</h2><p class="number">{{ most_saved.name|default:'None yet' }}</p></section>
+  <section class="stat-card"><h2>Course options</h2><p class="number">{{ course_count }}</p></section>
+</div>
+<section class="recipes-section" aria-labelledby="collection-title">
+  <div class="section-tools">
+    <div><h2 id="collection-title">Recipe collection</h2><p class="muted-copy">{{ recipes|length }} result{{ recipes|length|pluralize }}</p></div>
+    <form class="dashboard-search" method="get" action="{% url 'manage_list' %}">
+      <label class="visually-hidden" for="admin-query">Search recipes</label>
+      <input id="admin-query" name="q" type="search" maxlength="60" value="{{ q }}" placeholder="Search recipe names">
+      <button class="btn btn-outline" type="submit">Search</button>
+      {% if q %}<a href="{% url 'manage_list' %}">Clear</a>{% endif %}
+    </form>
+  </div>
+  {% if recipes %}
+  <div class="table-wrap"><table class="admin-table">
+    <thead><tr><th scope="col">Recipe</th><th scope="col">Course</th><th scope="col">Prep time</th><th scope="col">Recipe ID</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+    {% for r in recipes %}
+      <tr><th scope="row">{{ r.name }}</th><td>{{ r.course }}</td><td>{{ r.prep_time }} min</td><td>#{{ r.pk }}</td>
+        <td class="table-actions"><a class="action-btn btn-edit" href="{% url 'recipe_edit' r.pk %}">Edit</a><a class="action-btn btn-delete" href="#delete-{{ r.pk }}">Delete</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% elif q %}
+    <p class="table-empty-state"><strong>No matching recipes.</strong> Try another name or clear the search.</p>
+  {% else %}
+    <p class="table-empty-state"><strong>No recipes yet.</strong> Add the first one.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block dialogs %}
+{% for r in recipes %}
+<section class="modal-overlay" id="delete-{{ r.pk }}" aria-labelledby="delete-title-{{ r.pk }}" aria-modal="true" role="dialog">
+  <div class="modal-card">
+    <h2 id="delete-title-{{ r.pk }}">Delete "{{ r.name }}"?</h2>
+    <p class="modal-text">It will be deleted permanently and removed from every user's favorites. Its ingredients are deleted too. This can't be undone.</p>
+    <form class="modal-actions" method="post" action="{% url 'recipe_delete' r.pk %}">
+      {% csrf_token %}
+      <a href="#" class="btn btn-cancel">Cancel</a>
+      <button class="btn btn-danger">Delete recipe</button>
+    </form>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
